@@ -1,0 +1,296 @@
+/* ============================================================
+ *  style.css - Theme "Bleu ciel" (GTK 3)
+ *
+ *  Menu lateral bleu fonce + contenu clair. Couleur cle : #b6c8f0
+ *  Les couleurs sont definies une fois ici (@define-color) :
+ *  pour changer de theme, modifiez seulement ce bloc.
+ *  Les dessins Cairo utilisent theme.h (memes valeurs).
+ * ============================================================ */
+
+@define-color c_bg          #eef3fc;   /* fond du contenu          */
+@define-color c_panel       #ffffff;   /* panneaux                 */
+@define-color c_field       #f5f8fe;   /* champs de saisie         */
+@define-color c_border      #b6c8f0;   /* bordures (couleur cle)   */
+@define-color c_text        #1b2750;   /* texte                    */
+@define-color c_muted       #5d6c96;   /* texte secondaire         */
+@define-color c_primary     #2f4ab0;   /* bleu principal           */
+@define-color c_primary_hi  #3d5bd0;   /* bleu survol              */
+@define-color c_soft        #dbe6fb;   /* bleu tres clair          */
+@define-color c_side        #1b2a5c;   /* menu lateral             */
+@define-color c_side_edge   #14204a;
+@define-color c_side_hover  #263a7c;
+@define-color c_side_active #34499a;
+@define-color c_side_text   #c9d6f5;
+@define-color c_amber       #f5a524;   /* accent chaud             */
+
+window.background {
+    background-color: @c_bg;
+    color: @c_text;
+}
+
+/* ---------- Menu lateral ---------- */
+.sidebar {
+    background-color: @c_side;
+    border-right: 1px solid @c_side_edge;
+}
+
+.brand-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+button.nav {
+    background-image: none;
+    background-color: transparent;
+    color: @c_side_text;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 14px;
+    box-shadow: none;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+button.nav:hover {
+    background-color: @c_side_hover;
+}
+
+button.nav.nav-active {
+    background-color: @c_side_active;
+    color: #ffffff;
+}
+
+.nav-icon {
+    font-size: 18px;
+}
+
+.lang-label {
+    font-size: 12px;
+    color: @c_border;
+}
+
+.sidebar combobox button {
+    background-color: @c_side_hover;
+    color: #ffffff;
+    border: 1px solid @c_side_active;
+}
+
+/* ---------- Accueil ---------- */
+.hero-tag {
+    background-color: @c_soft;
+    color: @c_primary;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.hero-title {
+    font-size: 40px;
+    font-weight: bold;
+    color: @c_text;
+}
+
+.hero-desc {
+    font-size: 16px;
+    color: @c_muted;
+}
+
+/* ---------- Boutons ---------- */
+button.btn-primary {
+    background-image: none;
+    background-color: @c_primary;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 20px;
+    font-weight: bold;
+    box-shadow: none;
+}
+button.btn-primary:hover    { background-color: @c_primary_hi; }
+button.btn-primary:disabled { background-color: #d5def2; color: #8e9bbd; }
+
+button.btn-secondary {
+    background-image: none;
+    background-color: #ffffff;
+    color: @c_primary;
+    border: 1px solid @c_border;
+    border-radius: 10px;
+    padding: 11px 20px;
+    font-weight: bold;
+    box-shadow: none;
+}
+button.btn-secondary:hover    { background-color: @c_soft; border-color: @c_primary; }
+button.btn-secondary:disabled { background-color: #f3f6fc; color: #a3aecb; border-color: #dde6f7; }
+
+/* ---------- Panneaux et textes ---------- */
+.panel {
+    background-color: @c_panel;
+    border: 1px solid @c_border;
+    border-radius: 14px;
+}
+
+.page-title {
+    font-size: 30px;
+    font-weight: bold;
+    color: @c_text;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: @c_primary;
+}
+
+.field-label {
+    font-size: 12px;
+    color: @c_muted;
+    margin-top: 4px;
+}
+
+.muted {
+    font-size: 12px;
+    color: @c_muted;
+}
+
+.soon-text {
+    font-size: 16px;
+    color: @c_muted;
+}
+
+.help-text {
+    font-size: 16px;
+    color: #2d3b6b;
+}
+
+/* ---------- Champs ---------- */
+entry, spinbutton {
+    background-color: @c_field;
+    color: @c_text;
+    border: 1px solid @c_border;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+entry:focus, spinbutton:focus {
+    border-color: @c_primary;
+}
+
+spinbutton button {
+    background-image: none;
+    background-color: #e4ebfa;
+    color: @c_text;
+    border: none;
+    box-shadow: none;
+}
+
+combobox button {
+    background-image: none;
+    background-color: @c_field;
+    color: @c_text;
+    border: 1px solid @c_border;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+combobox button:hover {
+    border-color: @c_primary;
+}
+
+separator {
+    background-color: #dde6f7;
+    min-height: 1px;
+}
+
+/* ---------- Tableaux ---------- */
+.array-view {
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.array-view text {
+    background-color: @c_field;
+    color: @c_text;
+}
+
+label.array-view {
+    font-family: monospace;
+    font-size: 14px;
+    color: @c_text;
+}
+
+treeview.view {
+    background-color: #ffffff;
+    color: @c_text;
+}
+
+treeview.view:selected {
+    background-color: @c_soft;
+    color: @c_text;
+}
+
+treeview.view header button {
+    background-image: none;
+    background-color: @c_bg;
+    color: @c_muted;
+    border: none;
+    border-bottom: 1px solid @c_border;
+    border-radius: 0;
+    font-weight: bold;
+    box-shadow: none;
+}
+
+/* ---------- Barre d'etat ---------- */
+.status {
+    background-color: #e4ebfa;
+    color: @c_text;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 13px;
+}
+.status.status-ok    { background-color: #d9f3e6; color: #1f7a52; }
+.status.status-error { background-color: #fde2e2; color: #b42323; }
+
+/* ---------- Onglets, progression ---------- */
+notebook header {
+    background-color: @c_bg;
+}
+
+notebook header tab {
+    background-color: transparent;
+    color: @c_muted;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 8px 20px;
+    font-weight: bold;
+}
+
+notebook header tab:hover {
+    color: @c_text;
+}
+
+notebook header tab:checked {
+    color: @c_primary;
+    border-bottom: 2px solid @c_primary;
+}
+
+progressbar trough {
+    background-color: @c_soft;
+    border: none;
+    min-height: 8px;
+    border-radius: 4px;
+}
+
+progressbar progress {
+    background-color: @c_primary;
+    border: none;
+    min-height: 8px;
+    border-radius: 4px;
+}
+
+checkbutton {
+    color: @c_text;
+}
+
+button.btn-secondary { margin-top: 2px; }
